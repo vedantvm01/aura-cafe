@@ -10,7 +10,7 @@ from flask_login import (
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "change-this-to-something-random"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-to-something-random")
 
 import os
 
