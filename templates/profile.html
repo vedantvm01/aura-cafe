@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile — Aura Café</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% set active_page = 'dashboard' %}
+  {% include 'navbar.html' %}
+
+  <section>
+    <div class="auth-shell">
+      <span class="eyebrow">Account settings</span>
+      <h2 style="margin-bottom:.2em;">Edit profile</h2>
+      <p style="color:#6b5a48; margin-bottom:1.6em;">Update your name or password.</p>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for message in messages %}
+              <p class="flash-message">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('profile') }}">
+        <div class="field">
+          <label for="profile-name">Full name</label>
+          <input type="text" id="profile-name" name="name" value="{{ current_user.name }}" required>
+        </div>
+        <div class="field">
+          <label for="profile-email">Email</label>
+          <input type="email" id="profile-email" value="{{ current_user.email }}" disabled>
+        </div>
+        <div class="field">
+          <label for="profile-password">New password</label>
+          <input type="password" id="profile-password" name="password" placeholder="Leave blank to keep current">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save changes</button>
+      </form>
+
+      <p class="auth-switch"><a href="{{ url_for('user_dashboard') }}">&larr; Back to dashboard</a></p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Aura Café</div>
+        <p>14 Oak Street Courtyard,<br>near the old fig tree.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Aura Café. Brewed with care on Oak Street.</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

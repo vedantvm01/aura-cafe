@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Aura Café</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% set active_page = 'contact' %}
+  {% include 'navbar.html' %}
+
+  <section class="form-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Get in touch</span>
+        <h1>Say hello, or book a table</h1>
+      </div>
+
+      <div class="form-shell">
+        <div class="form-aside">
+          <h3>Find us</h3>
+          <div class="info-row">
+            <div class="glyph">📍</div>
+            <p>14 Oak Street Courtyard,<br>near the old fig tree.</p>
+          </div>
+          <div class="info-row">
+            <div class="glyph">☎</div>
+            <p>+91 98765 43210</p>
+          </div>
+          <div class="info-row">
+            <div class="glyph">✉</div>
+            <p>hello@auracafe.in</p>
+          </div>
+
+          <table class="hours-table">
+            <tr><td>Mon – Fri</td><td>7:00am – 7:00pm</td></tr>
+            <tr><td>Saturday</td><td>7:00am – 9:00pm</td></tr>
+            <tr><td>Sunday</td><td>8:00am – 4:00pm</td></tr>
+          </table>
+        </div>
+
+        <div class="form-main">
+          {% with messages = get_flashed_messages() %}
+            {% if messages %}
+              <div class="flash-messages">
+                {% for message in messages %}
+                  <p class="flash-message">{{ message }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          <form method="POST" action="{{ url_for('contact') }}">
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="phone">Phone (optional)</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 76667 22638">
+              </div>
+              <div class="field">
+                <label for="reason">Reason for writing</label>
+                <select id="reason" name="reason">
+                  <option>Table reservation</option>
+                  <option>Private event / courtyard booking</option>
+                  <option>Feedback</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us the date, party size, or what's on your mind..." required></textarea>
+            </div>
+            <p class="form-note">We reply within one business day — usually over coffee.</p>
+            <button type="submit" class="btn btn-primary" style="margin-top:14px;">Send message</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="map-block" aria-label="Map placeholder for 14 Oak Street">
+        <div class="map-pin"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grain"></div>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Aura Café</div>
+        <p>14 Oak Street Courtyard,<br>near the old fig tree.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <a href="{{ url_for('about') }}">Our story</a>
+        <a href="{{ url_for('login') }}">Member log in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Aura Café. Brewed with care on Oak Street.</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Dashboard — Aura Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    :root{
+      --espresso:#3C2A21;
+      --toffee:#A9744F;
+      --parchment:#F4EDE1;
+      --sage:#8A9A5B;
+      --gold:#C9A24B;
+      --cream:#FBF7EF;
+    }
+
+    @keyframes riseIn{
+      from{opacity:0; transform:translateY(22px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+    @keyframes steamDrift{
+      0%{transform:translateY(0) translateX(0) scale(1); opacity:.35;}
+      50%{transform:translateY(-14px) translateX(4px) scale(1.08); opacity:.55;}
+      100%{transform:translateY(-28px) translateX(-2px) scale(1); opacity:0;}
+    }
+    @keyframes softPulse{
+      0%,100%{box-shadow:0 0 0 0 rgba(201,162,74,.35);}
+      50%{box-shadow:0 0 0 8px rgba(201,162,74,0);}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important;}
+    }
+
+    .db-wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:64px 24px 96px;
+    }
+
+    .db-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:24px;
+      margin-bottom:40px;
+      animation:riseIn .6s ease both;
+    }
+    .db-eyebrow{
+      font-family:'JetBrains Mono', monospace;
+      font-size:.72rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--toffee);
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:10px;
+    }
+    .db-eyebrow::before{
+      content:"";
+      width:16px; height:1px;
+      background:var(--toffee);
+      display:inline-block;
+    }
+    .db-greeting{
+      font-family:'Fraunces', serif;
+      font-style:italic;
+      font-weight:500;
+      font-size:clamp(2.1rem, 4vw, 3.1rem);
+      color:var(--espresso);
+      line-height:1.05;
+      margin:0;
+    }
+    .db-sub{
+      font-family:'Sora', sans-serif;
+      color:#7a6a58;
+      margin:.5em 0 0;
+      font-size:.98rem;
+    }
+    .db-mark{
+      position:relative;
+      width:54px; height:54px;
+      border-radius:50%;
+      background:var(--espresso);
+      flex-shrink:0;
+      display:grid;
+      place-items:center;
+    }
+    .db-mark svg{width:24px; height:24px;}
+    .db-mark .puff{
+      position:absolute; top:-6px; left:50%;
+      width:5px; height:5px;
+      border-radius:50%;
+      background:var(--gold);
+      animation:steamDrift 2.6s ease-in-out infinite;
+    }
+    .db-mark .puff:nth-child(2){ left:38%; animation-delay:.6s; }
+    .db-mark .puff:nth-child(3){ left:62%; animation-delay:1.2s; }
+
+    .db-flash{
+      font-family:'Sora', sans-serif;
+      background:var(--parchment);
+      border-left:3px solid var(--sage);
+      padding:12px 18px;
+      border-radius:6px;
+      color:var(--espresso);
+      font-size:.9rem;
+      margin-bottom:24px;
+      animation:riseIn .5s ease both;
+    }
+
+    .db-grid{
+      display:grid;
+      grid-template-columns:repeat(12, 1fr);
+      gap:20px;
+    }
+    .db-card{
+      background:var(--cream);
+      border:1px solid rgba(60,42,33,.08);
+      border-radius:16px;
+      padding:26px;
+      opacity:0;
+      animation:riseIn .55s ease forwards;
+      transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease;
+    }
+    .db-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 36px -18px rgba(60,42,33,.28);
+      border-color:rgba(169,116,79,.35);
+    }
+    .db-card:nth-child(1){ animation-delay:.08s; }
+    .db-card:nth-child(2){ animation-delay:.16s; }
+    .db-card:nth-child(3){ animation-delay:.24s; }
+    .db-card:nth-child(4){ animation-delay:.32s; }
+
+    .db-label{
+      font-family:'JetBrains Mono', monospace;
+      font-size:.68rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--toffee);
+      margin:0 0 16px;
+    }
+
+    /* Usual card */
+    .db-usual{ grid-column:span 4; background:linear-gradient(160deg, var(--espresso), #2c1e17); color:var(--parchment); }
+    .db-usual .db-label{ color:var(--gold); }
+    .usual-glyph{
+      width:46px; height:46px;
+      border-radius:50%;
+      background:rgba(201,162,74,.18);
+      display:grid; place-items:center;
+      margin-bottom:14px;
+      animation:softPulse 2.4s ease-in-out infinite;
+    }
+    .usual-name{ font-family:'Fraunces', serif; font-weight:600; font-size:1.25rem; margin:0 0 4px; }
+    .usual-price{ font-family:'JetBrains Mono', monospace; color:var(--gold); margin:0 0 20px; }
+    .empty-note{ font-family:'Sora', sans-serif; font-size:.9rem; opacity:.75; line-height:1.5; }
+
+    /* Account card */
+    .db-account{ grid-column:span 4; }
+    .account-email{ font-family:'JetBrains Mono', monospace; font-size:.85rem; color:var(--espresso); margin:0 0 20px; word-break:break-all; }
+
+    /* Recent orders — ticket style */
+    .db-recent{ grid-column:span 4; }
+    .ticket-row{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 0;
+      border-bottom:1px dashed rgba(60,42,33,.15);
+      font-family:'Sora', sans-serif; font-size:.88rem;
+      color:var(--espresso);
+    }
+    .ticket-row:last-child{ border-bottom:none; }
+    .ticket-table{ color:var(--toffee); font-size:.78rem; }
+    .ticket-price{ font-family:'JetBrains Mono', monospace; font-weight:600; }
+
+    /* Quick order */
+    .db-order{ grid-column:span 12; }
+    .db-field{ margin-bottom:16px; }
+    .db-field label{
+      display:block; font-family:'Sora', sans-serif; font-size:.82rem;
+      color:var(--toffee); margin-bottom:6px;
+    }
+    .db-select, .db-input{
+      width:100%; padding:12px 14px;
+      border:1px solid rgba(60,42,33,.18);
+      border-radius:10px;
+      font-family:'Sora', sans-serif; font-size:.92rem;
+      background:#fff; color:var(--espresso);
+      transition:border-color .25s ease, box-shadow .25s ease;
+    }
+    .db-select:focus, .db-input:focus{
+      outline:none; border-color:var(--toffee);
+      box-shadow:0 0 0 3px rgba(169,116,79,.15);
+    }
+    .db-price-preview{
+      font-family:'JetBrains Mono', monospace; font-size:.85rem;
+      color:var(--sage); margin:6px 0 0; min-height:1em;
+    }
+
+    .db-btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:100%; padding:13px 20px;
+      border-radius:10px; border:none;
+      font-family:'Sora', sans-serif; font-weight:600; font-size:.92rem;
+      cursor:pointer;
+      transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, background .25s ease;
+    }
+    .db-btn-primary{ background:var(--espresso); color:var(--parchment); }
+    .db-btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 22px -10px rgba(60,42,33,.5); background:#2c1e17; }
+    .db-btn-outline{ background:transparent; color:var(--espresso); border:1.5px solid rgba(60,42,33,.25); text-decoration:none; }
+    .db-btn-outline:hover{ border-color:var(--toffee); background:var(--parchment); transform:translateY(-2px); }
+
+    @media (max-width:860px){
+      .db-usual, .db-account, .db-recent, .db-order{ grid-column:span 12; }
+      .db-head{ flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  {% set active_page = 'dashboard' %}
+  {% include 'navbar.html' %}
+
+  <section class="db-wrap">
+
+    <div class="db-head">
+      <div>
+        <div class="db-eyebrow">Member dashboard</div>
+        <h2 class="db-greeting">Hi, {{ current_user.name.split(' ')[0] }}.</h2>
+        <p class="db-sub">Here's what's brewing with your account.</p>
+      </div>
+      <div class="db-mark">
+        <span class="puff"></span><span class="puff"></span><span class="puff"></span>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 9h13a3 3 0 0 1 0 6h-1" stroke="#F4EDE1" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M4 9v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9" stroke="#F4EDE1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="db-flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="db-grid">
+
+      <!-- YOUR USUAL -->
+      <div class="db-card db-usual">
+        <p class="db-label">Your usual</p>
+        {% if usual_order %}
+          <div class="usual-glyph">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+              <path d="M4 9h13a3 3 0 0 1 0 6h-1" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M4 9v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="usual-name">{{ usual_order.item_name }}</p>
+          <p class="usual-price">₹{{ '%.2f'|format(usual_order.price) }}</p>
+          <form method="POST" action="{{ url_for('reorder', order_id=usual_order.id) }}">
+            <button type="submit" class="db-btn db-btn-primary">Reorder this</button>
+          </form>
+        {% else %}
+          <p class="empty-note">No usual yet. Place an order and we'll start keeping track.</p>
+        {% endif %}
+      </div>
+
+      <!-- ACCOUNT -->
+      <div class="db-card db-account">
+        <p class="db-label">Account</p>
+        <p class="account-email">{{ current_user.email }}</p>
+        <a href="{{ url_for('profile') }}" class="db-btn db-btn-outline">Edit profile</a>
+      </div>
+
+      <!-- RECENT ORDERS -->
+      <div class="db-card db-recent">
+        <p class="db-label">Recent orders</p>
+        {% if recent_orders %}
+          {% for order in recent_orders %}
+            <div class="ticket-row">
+              <span>{{ order.item_name }}</span>
+              {% if order.table_pref %}<span class="ticket-table">{{ order.table_pref }}</span>{% endif %}
+              <span class="ticket-price">₹{{ '%.2f'|format(order.price) }}</span>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="empty-note">No orders yet. Place your first one and it'll show up here.</p>
+        {% endif %}
+      </div>
+
+      <!-- QUICK ORDER -->
+      <div class="db-card db-order">
+        <p class="db-label">Quick order</p>
+        <form method="POST" action="{{ url_for('place_order') }}">
+          <div class="db-field">
+            <label for="order-item">Item</label>
+            <select id="order-item" name="item_name" class="db-select" required
+                    onchange="
+                      document.getElementById('order-price').value = this.selectedOptions[0].dataset.price;
+                      document.getElementById('price-preview').textContent = '₹' + this.selectedOptions[0].dataset.price;
+                    ">
+              <option value="" disabled selected>Choose an item</option>
+              {% for category, items in menu.items() %}
+                <optgroup label="{{ category }}">
+                  {% for item in items %}
+                    <option value="{{ item.name }}" data-price="{{ item.price }}">{{ item.name }}</option>
+                  {% endfor %}
+                </optgroup>
+              {% endfor %}
+            </select>
+            <p class="db-price-preview" id="price-preview"></p>
+          </div>
+          <input type="hidden" id="order-price" name="price">
+          <div class="db-field">
+            <label for="order-table">Preferred courtyard table (optional)</label>
+            <input type="text" id="order-table" name="table_pref" class="db-input" placeholder="e.g. Table 4, near the fig tree">
+          </div>
+          <button type="submit" class="db-btn db-btn-primary" style="max-width:260px;">Place order</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Aura Café</div>
+        <p>14 Oak Street Courtyard,<br>near the old fig tree.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <a href="{{ url_for('about') }}">Our story</a>
+        <a href="{{ url_for('contact') }}">Contact &amp; hours</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Aura Café. Brewed with care on Oak Street.</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

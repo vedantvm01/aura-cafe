@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story — Aura Café</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% set active_page = 'about' %}
+  {% include 'navbar.html' %}
+
+  <section class="about-hero">
+    <div class="container grid-2">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h1>Started with one kettle and a borrowed courtyard</h1>
+        <p style="max-width:48ch;">Aura began in 2018 as a Saturday pop-up under the fig tree behind a friend's bookstore — one kettle, six cups, and a hand-written sign. Three years later the bookstore's back room became our first proper kitchen.</p>
+        <p style="max-width:48ch;">We're still small on purpose. Every roast, loaf, and pour is something one of us can explain to you personally, because we made it ourselves that morning.</p>
+      </div>
+      <div class="about-photo" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">How we got here</span>
+        <h2>A short, slow timeline</h2>
+      </div>
+      <ul class="timeline">
+        <li>
+          <span class="year">2018</span>
+          <div><h3>The Saturday pop-up</h3><p>A borrowed courtyard, one kettle, and beans roasted in a repurposed popcorn machine.</p></div>
+        </li>
+        <li>
+          <span class="year">2020</span>
+          <div><h3>The first lease</h3><p>Moved into 14 Oak Street — a shopfront with just enough room for a counter and six tables.</p></div>
+        </li>
+        <li>
+          <span class="year">2022</span>
+          <div><h3>The wood oven arrives</h3><p>Pastries move from a rented commercial kitchen to our own wood-fired oven, built by hand over a winter.</p></div>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <div><h3>Still on Oak Street</h3><p>Same courtyard, same fig tree, a few more regulars than we started with.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">What we hold onto</span>
+        <h2>The house rules</h2>
+      </div>
+      <div class="values-strip">
+        <div class="card"><div class="glyph">S</div><h3>Sourced honestly</h3><p>Direct-trade beans, named farms, no blends we can't explain.</p></div>
+        <div class="card"><div class="glyph">M</div><h3>Made that day</h3><p>Nothing baked more than twelve hours before it reaches your table.</p></div>
+        <div class="card"><div class="glyph">U</div><h3>Unhurried</h3><p>No table turns rushed, no queue treated like a number.</p></div>
+        <div class="card"><div class="glyph">N</div><h3>Neighbourhood-first</h3><p>Local suppliers, local artists on the walls, local hands behind the counter.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Behind the counter</span>
+        <h2>The people pouring your cup</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="photo" style="--g1:#6b4226; --g2:#c6963c;" aria-hidden="true"></div>
+          <h3>vedant mirge</h3>
+          <span class="role">Founder &amp; Head Roaster</span>
+        </div>
+        <div class="team-card">
+          <div class="photo" style="--g1:#4f5a38; --g2:#a9744f;" aria-hidden="true"></div>
+          <h3>neha mirge </h3>
+          <span class="role">Head Baker</span>
+        </div>
+        <div class="team-card">
+          <div class="photo" style="--g1:#8b5e3c; --g2:#6e7b4f;" aria-hidden="true"></div>
+          <h3>deep mirge </h3>
+          <span class="role">Front of House</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grain"></div>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Aura Café</div>
+        <p>14 Oak Street Courtyard,<br>near the old fig tree.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <a href="{{ url_for('contact') }}">Contact &amp; hours</a>
+        <a href="{{ url_for('login') }}">Member log in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Aura Café. Brewed with care on Oak Street.</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

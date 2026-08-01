@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Aura Café</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% set active_page = 'gallery' %}
+  {% include 'navbar.html' %}
+
+  <section class="gallery-hero">
+    <div class="container">
+      <span class="eyebrow" style="justify-content:center;">A look inside</span>
+      <h1>The courtyard, the counter, the crumbs</h1>
+      <p style="max-width:52ch;margin:0 auto;">A peek at Aura Café — the space, the drinks, and the food.</p>
+      <div class="gallery-filters" id="galleryFilters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="drinks">Drinks</button>
+        <button data-filter="food">Food</button>
+        <button data-filter="space">Space</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item wide tall" data-cat="space" style="--g1:#3d271b; --g2:#8b5e3c; background-image:url('{{ url_for('static', filename='images/hero.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="Morning light on the courtyard tables">
+        <span class="tag">Space</span>
+      </div>
+      <div class="gallery-item" data-cat="drinks" style="--g1:#4a2f22; --g2:#c6963c; background-image:url('{{ url_for('static', filename='images/drinks.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="Pour-over, Ethiopia Guji">
+        <span class="tag">Drinks</span>
+      </div>
+      <div class="gallery-item" data-cat="food" style="--g1:#6e7b4f; --g2:#a9744f; background-image:url('{{ url_for('static', filename='images/pizza.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="Fig and walnut loaf, fresh from the oven">
+        <span class="tag">Food</span>
+      </div>
+      <div class="gallery-item wide" data-cat="food" style="--g1:#8b5e3c; --g2:#6e7b4f; background-image:url('{{ url_for('static', filename='images/khana.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="Sunday breakfast spread">
+        <span class="tag">Food</span>
+      </div>
+      <div class="gallery-item" data-cat="drinks" style="--g1:#241812; --g2:#a9744f; background-image:url('{{ url_for('static', filename='images/pina.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="Cold brew over one large cube">
+        <span class="tag">Drinks</span>
+      </div>
+      <div class="gallery-item tall" data-cat="space" style="--g1:#57613e; --g2:#c6963c; background-image:url('{{ url_for('static', filename='images/jagaha.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="The fig tree at closing time">
+        <span class="tag">Space</span>
+      </div>
+      <div class="gallery-item" data-cat="space" style="--g1:#4a2f22; --g2:#6e7b4f; background-image:url('{{ url_for('static', filename='images/cafe.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="The counter at 7am">
+        <span class="tag">Space</span>
+      </div>
+      <div class="gallery-item wide" data-cat="drinks" style="--g1:#c6963c; --g2:#3d271b; background-image:url('{{ url_for('static', filename='images/peena.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="Cardamom bun and cortado">
+        <span class="tag">Drinks</span>
+      </div>
+      <div class="gallery-item" data-cat="food" style="--g1:#a9744f; --g2:#241812; background-image:url('{{ url_for('static', filename='images/food.jpg') }}'); background-size:cover; background-position:center;" tabindex="0" data-caption="Almond croissant, twice baked">
+        <span class="tag">Food</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <div>
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+      <div class="lightbox-panel" id="lightboxPanel"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grain"></div>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Aura Café</div>
+        <p>14 Oak Street Courtyard,<br>near the old fig tree.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('about') }}">Our story</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <a href="{{ url_for('contact') }}">Contact &amp; hours</a>
+        <a href="{{ url_for('login') }}">Member log in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Aura Café. Brewed with care on Oak Street.
+    founder: VEDANT MIRGE</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

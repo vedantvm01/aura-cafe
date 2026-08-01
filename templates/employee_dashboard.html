@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard — Aura Café</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .dash-wrap { max-width: 1100px; margin: 3em auto; padding: 0 1.5em; }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1em; margin-bottom: 2em; }
+    .dash-header h1 { font-size: 1.8em; color: #4a2f22; margin: 0; }
+    .dash-header p { color: #6b5a48; margin: .2em 0 0; }
+    .badge-employee { background: #a0522d; color: #fff; padding: .3em .9em; border-radius: 999px; font-size: .8em; letter-spacing: .03em; }
+
+    .welcome-card { background: linear-gradient(135deg, #fff 0%, #fbf5ec 100%); border: 1px solid #eee0d0; border-radius: 16px; padding: 2em; margin-bottom: 2em; box-shadow: 0 2px 10px rgba(74,47,34,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1em; }
+    .welcome-card h2 { color: #4a2f22; margin-top: 0; margin-bottom: .3em; }
+    .welcome-card p { color: #6b5a48; line-height: 1.6; margin: 0; }
+
+    .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2em; margin-bottom: 2em; }
+    .action-card { background: #fff; border: 1px solid #eee0d0; border-radius: 14px; padding: 1.4em 1.6em; box-shadow: 0 2px 10px rgba(74,47,34,0.06); }
+    .action-card h3 { color: #4a2f22; margin: 0 0 .4em; font-size: 1.05em; }
+    .action-card p { color: #6b5a48; font-size: .9em; margin: 0; }
+
+    .panel { background: #fff; border: 1px solid #eee0d0; border-radius: 14px; padding: 1.6em; box-shadow: 0 2px 10px rgba(74,47,34,0.06); margin-bottom: 2em; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em; flex-wrap: wrap; gap: .8em; }
+    .panel h2 { color: #4a2f22; font-size: 1.2em; margin: 0; }
+
+    table.modern-table { width: 100%; border-collapse: collapse; }
+    table.modern-table th { text-align: left; font-size: .82em; text-transform: uppercase; letter-spacing: .04em; color: #a08a72; border-bottom: 2px solid #f2e8da; padding: .7em .5em; }
+    table.modern-table td { padding: .8em .5em; border-bottom: 1px solid #f2e8da; color: #4a2f22; vertical-align: top; }
+    table.modern-table tr:hover td { background: #fbf5ec; }
+
+    .role-pill { background: #f2e8da; color: #6b5a48; padding: .2em .7em; border-radius: 999px; font-size: .8em; white-space: nowrap; }
+    .status-pill { padding: .25em .8em; border-radius: 999px; font-size: .78em; font-weight: 600; white-space: nowrap; text-transform: capitalize; }
+    .status-pending { background: #fff3cd; color: #92650a; }
+    .status-accepted { background: #d9f2df; color: #206b3b; }
+    .status-rejected { background: #fbdada; color: #a12727; }
+    .status-placed { background: #fdeacb; color: #92650a; }
+    .status-preparing { background: #dbe7fb; color: #22508f; }
+    .status-ready { background: #d9f2df; color: #206b3b; }
+    .status-served { background: #eee; color: #6b5a48; }
+
+    .btn-small { padding: .4em .9em; border-radius: 8px; font-size: .8em; border: none; cursor: pointer; font-weight: 600; margin-right: .4em; }
+    .btn-accept { background: #4a7c59; color: #fff; }
+    .btn-accept:hover { background: #3d6549; }
+    .btn-reject { background: #b3462c; color: #fff; }
+    .btn-reject:hover { background: #96381f; }
+    .btn-advance { background: #4a2f22; color: #fff; }
+    .btn-advance:hover { background: #362016; }
+
+    .btn-primary-link { display: inline-block; background: #4a2f22; color: #fff; padding: .6em 1.3em; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9em; }
+    .btn-primary-link:hover { background: #362016; }
+
+    .logout-link { display: inline-block; margin-top: .5em; color: #a0522d; text-decoration: none; font-weight: 600; }
+    .logout-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  {% set active_page = 'employee' %}
+  {% include 'navbar.html' %}
+
+  <div class="dash-wrap">
+    <div class="dash-header">
+      <div>
+        <h1>Hi, {{ current_user.name }}</h1>
+        <p>Here's your Aura Café workspace.</p>
+      </div>
+      <span class="badge-employee">Employee</span>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for message in messages %}
+            <p class="flash-message">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="welcome-card">
+      <div>
+        <h2>Welcome back ☕</h2>
+        <p>Accept incoming bookings, track live customer orders, and generate bills from here.</p>
+      </div>
+      <a href="{{ url_for('new_bill') }}" class="btn-primary-link">+ Generate New Bill</a>
+    </div>
+
+    <div class="action-grid">
+      <div class="action-card">
+        <h3>Total Bookings</h3>
+        <p>{{ bookings|length }} received so far.</p>
+      </div>
+      <div class="action-card">
+        <h3>Pending</h3>
+        <p>{{ bookings|selectattr("status", "equalto", "pending")|list|length }} awaiting response.</p>
+      </div>
+      <div class="action-card">
+        <h3>Active Orders</h3>
+        <p>{{ live_orders|rejectattr("status", "equalto", "served")|list|length }} in progress right now.</p>
+      </div>
+      <div class="action-card">
+        <h3>Recent Bills</h3>
+        <p>{{ bills|length }} bill(s) generated recently.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Live Customer Orders</h2>
+      </div>
+      <table class="modern-table">
+        <tr>
+          <th>Customer</th>
+          <th>Item</th>
+          <th>Table</th>
+          <th>Status</th>
+          <th>Time</th>
+          <th>Action</th>
+        </tr>
+        {% for order in live_orders %}
+        <tr>
+          <td>{{ order.user.name }}</td>
+          <td>{{ order.item_name }}</td>
+          <td>{{ order.table_pref or '—' }}</td>
+          <td><span class="status-pill status-{{ order.status }}">{{ order.status }}</span></td>
+          <td>{{ order.created_at.strftime('%d %b, %I:%M %p') if order.created_at else '' }}</td>
+          <td>
+            {% if order.status != 'served' %}
+            <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}" style="display:inline;">
+              <button type="submit" class="btn-small btn-advance">
+                Mark {{ status_flow[status_flow.index(order.status) + 1] }}
+              </button>
+            </form>
+            {% else %}
+            —
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" style="text-align:center; color:#a08a72; padding:2em;">No customer orders yet.</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Bookings & Messages</h2>
+      </div>
+      <table class="modern-table">
+        <tr>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Reason</th>
+          <th>Message</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ b.name }}</td>
+          <td>{{ b.email }}<br>{{ b.phone or '' }}</td>
+          <td><span class="role-pill">{{ b.reason }}</span></td>
+          <td>
+            {{ b.message }}
+            {% if b.booking_date %}
+              <br><small style="color:#a08a72;">{{ b.booking_date.strftime('%d %b %Y') }} at {{ b.booking_time }} · {{ b.guests }} guest(s)</small>
+            {% endif %}
+          </td>
+          <td>
+            <span class="status-pill status-{{ b.status }}">{{ b.status }}</span>
+          </td>
+          <td>
+            {% if b.status == 'pending' %}
+            <form method="POST" action="{{ url_for('accept_booking', booking_id=b.id) }}" style="display:inline;">
+              <button type="submit" class="btn-small btn-accept">Accept</button>
+            </form>
+            <form method="POST" action="{{ url_for('reject_booking', booking_id=b.id) }}" style="display:inline;">
+              <button type="submit" class="btn-small btn-reject">Reject</button>
+            </form>
+            {% else %}
+            —
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" style="text-align:center; color:#a08a72; padding:2em;">No bookings yet.</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Recent Bills</h2>
+        <a href="{{ url_for('new_bill') }}" class="btn-primary-link">+ New Bill</a>
+      </div>
+      <table class="modern-table">
+        <tr>
+          <th>Bill #</th>
+          <th>Customer</th>
+          <th>Total</th>
+          <th>Created By</th>
+          <th>Date</th>
+          <th></th>
+        </tr>
+        {% for bill in bills %}
+        <tr>
+          <td>#{{ bill.id }}</td>
+          <td>{{ bill.customer_name }}</td>
+          <td>₹{{ "%.2f"|format(bill.total) }}</td>
+          <td>{{ bill.created_by }}</td>
+          <td>{{ bill.created_at.strftime('%d %b %Y, %I:%M %p') if bill.created_at else '' }}</td>
+          <td><a href="{{ url_for('view_bill', bill_id=bill.id) }}" class="role-pill" style="text-decoration:none;">View</a></td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" style="text-align:center; color:#a08a72; padding:2em;">No bills generated yet.</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <a href="{{ url_for('logout') }}" class="logout-link">Log out →</a>
+  </div>
+
+</body>
+</html>

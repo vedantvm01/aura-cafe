@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Bill — Aura Café</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .bill-wrap { max-width: 850px; margin: 3em auto; padding: 0 1.5em; }
+    .bill-panel { background: #fff; border: 1px solid #eee0d0; border-radius: 16px; padding: 2em; box-shadow: 0 2px 10px rgba(74,47,34,0.06); }
+    .bill-panel h1 { color: #4a2f22; font-size: 1.5em; margin-top: 0; }
+    .back-link { display: inline-block; margin-bottom: 1.2em; color: #773716; text-decoration: none; font-weight: 600; }
+
+    .field-row2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; margin-bottom: 1.4em; }
+    .field label { display: block; font-size: .85em; color: #6b5a48; margin-bottom: .3em; font-weight: 600; }
+    .field input, .field select { width: 100%; padding: .6em .8em; border: 1px solid #e5d9c8; border-radius: 8px; font-size: .95em; background: #fff; }
+
+    #items-table { width: 100%; border-collapse: collapse; margin: 1em 0 .5em; }
+    #items-table th { text-align: left; font-size: .8em; text-transform: uppercase; color: #a08a72; padding: .5em; border-bottom: 2px solid #f2e8da; }
+    #items-table td { padding: .5em; }
+    #items-table select { width: 100%; }
+    #items-table input.qty { width: 70px; }
+    #items-table input.price { width: 90px; background: #f7f1e8; }
+    .remove-row { background: #fbdada; color: #a12727; border: none; border-radius: 6px; padding: .4em .7em; cursor: pointer; font-weight: 600; }
+
+    .add-row-btn { background: #f2e8da; color: #6b5a48; border: none; padding: .5em 1em; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 1.5em; }
+    .add-row-btn:hover { background: #eaddc8; }
+
+    .summary-box { border-top: 2px dashed #eee0d0; margin-top: 1em; padding-top: 1em; }
+    .summary-row { display: flex; justify-content: flex-end; gap: 1.5em; padding: .3em 0; color: #6b5a48; }
+    .summary-row.total { font-size: 1.3em; font-weight: 700; color: #4a2f22; }
+    .summary-row span:first-child { min-width: 120px; text-align: right; }
+
+    .btn-primary { background: #4a2f22; color: #fff; border: none; padding: .8em 1.6em; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 1em; margin-top: 1.2em; }
+    .btn-primary:hover { background: #362016; }
+  </style>
+</head>
+<body>
+
+  {% set active_page = 'employee' %}
+  {% include 'navbar.html' %}
+
+  <div class="bill-wrap">
+    <a href="{{ url_for('employee_dashboard') }}" class="back-link">← Back to dashboard</a>
+
+    <div class="bill-panel">
+      <h1>Generate New Bill</h1>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for message in messages %}
+              <p class="flash-message">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('new_bill') }}" id="billForm">
+        <div class="field-row2">
+          <div class="field">
+            <label for="customer_name">Customer Name</label>
+            <input type="text" id="customer_name" name="customer_name" required>
+          </div>
+          <div class="field">
+            <label for="customer_email">Email (optional)</label>
+            <input type="email" id="customer_email" name="customer_email">
+          </div>
+          <div class="field">
+            <label for="table_no">Table No.</label>
+            <input type="text" id="table_no" name="table_no" placeholder="e.g. T4">
+          </div>
+        </div>
+
+        <table id="items-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price (₹)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="items-body">
+            <tr>
+              <td>
+                <select name="item_name[]" class="item-select" required onchange="fillPrice(this)">
+                  <option value="">-- Select item --</option>
+                  {% for category, items in menu.items() %}
+                  <optgroup label="{{ category }}">
+                    {% for item in items %}
+                    <option value="{{ item.name }}" data-price="{{ item.price }}">{{ item.name }} — ₹{{ item.price }}</option>
+                    {% endfor %}
+                  </optgroup>
+                  {% endfor %}
+                </select>
+              </td>
+              <td><input type="number" name="item_qty[]" class="qty" min="1" value="1" step="1" required></td>
+              <td><input type="number" name="item_price[]" class="price" min="0" step="0.01" readonly required></td>
+              <td><button type="button" class="remove-row" onclick="removeRow(this)">✕</button></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button type="button" class="add-row-btn" onclick="addRow()">+ Add Item</button>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>Subtotal:</span><span>₹<span id="subtotalDisplay">0.00</span></span></div>
+          <div class="summary-row"><span>GST (5%):</span><span>₹<span id="taxDisplay">0.00</span></span></div>
+          <div class="summary-row total"><span>Total:</span><span>₹<span id="totalDisplay">0.00</span></span></div>
+        </div>
+
+        <button type="submit" class="btn-primary">Generate Bill</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const menuTemplate = document.querySelector('.item-select').innerHTML;
+
+    function fillPrice(selectEl) {
+      const row = selectEl.closest('tr');
+      const priceInput = row.querySelector('.price');
+      const selectedOption = selectEl.options[selectEl.selectedIndex];
+      const price = selectedOption.getAttribute('data-price') || 0;
+      priceInput.value = parseFloat(price).toFixed(2);
+      updateTotals();
+    }
+
+    function addRow() {
+      const tbody = document.getElementById('items-body');
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>
+          <select name="item_name[]" class="item-select" required onchange="fillPrice(this)">
+            ${menuTemplate}
+          </select>
+        </td>
+        <td><input type="number" name="item_qty[]" class="qty" min="1" value="1" step="1" required></td>
+        <td><input type="number" name="item_price[]" class="price" min="0" step="0.01" readonly required></td>
+        <td><button type="button" class="remove-row" onclick="removeRow(this)">✕</button></td>
+      `;
+      tbody.appendChild(row);
+      attachListeners();
+    }
+
+    function removeRow(btn) {
+      const row = btn.closest('tr');
+      if (document.querySelectorAll('#items-body tr').length > 1) {
+        row.remove();
+        updateTotals();
+      }
+    }
+
+    function updateTotals() {
+      let subtotal = 0;
+      document.querySelectorAll('#items-body tr').forEach(row => {
+        const qty = parseFloat(row.querySelector('.qty').value) || 0;
+        const price = parseFloat(row.querySelector('.price').value) || 0;
+        subtotal += qty * price;
+      });
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+      document.getElementById('subtotalDisplay').textContent = subtotal.toFixed(2);
+      document.getElementById('taxDisplay').textContent = tax.toFixed(2);
+      document.getElementById('totalDisplay').textContent = total.toFixed(2);
+    }
+
+    function attachListeners() {
+      document.querySelectorAll('.qty').forEach(input => {
+        input.removeEventListener('input', updateTotals);
+        input.addEventListener('input', updateTotals);
+      });
+    }
+
+    attachListeners();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<header class="site-header">
+  <nav class="navbar">
+    <a href="{{ url_for('home') }}" class="brand">
+      <svg class="cup" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="steam-path s1" d="M11 4c0 2-2 2-2 4" stroke="currentColor"/>
+        <path class="steam-path s2" d="M16 4c0 2-2 2-2 4" stroke="currentColor"/>
+        <path class="steam-path s3" d="M21 4c0 2-2 2-2 4" stroke="currentColor"/>
+        <path d="M6 13h17l-1.3 10.5A3 3 0 0 1 18.7 26H10.3a3 3 0 0 1-3-2.5L6 13Z" stroke="#4a2f22" stroke-width="1.6" fill="none"/>
+        <path d="M23 15h1.5a3 3 0 0 1 0 6H23" stroke="#4a2f22" stroke-width="1.6" fill="none"/>
+      </svg>
+      Aura Café
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{{ url_for('home') }}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+      <li><a href="{{ url_for('menu') }}" {% if active_page == 'menu' %}aria-current="page"{% endif %}>Menu</a></li>
+      <li><a href="{{ url_for('gallery') }}" {% if active_page == 'gallery' %}aria-current="page"{% endif %}>Gallery</a></li>
+      <li><a href="{{ url_for('about') }}" {% if active_page == 'about' %}aria-current="page"{% endif %}>About</a></li>
+      <li><a href="{{ url_for('contact') }}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>contact</a></li>
+
+      {% if current_user.is_authenticated %}
+        <li><span class="nav-user">Hi, {{ current_user.name }}</span></li>
+        <li><a href="{{ url_for('logout') }}" class="nav-cta">Log Out</a></li>
+      {% else %}
+        <li><a href="{{ url_for('register') }}" {% if active_page == 'register' %}aria-current="page"{% endif %}>Sign Up</a></li>
+        <li><a href="{{ url_for('login') }}" class="nav-cta" {% if active_page == 'login' %}aria-current="page"{% endif %}>Log In</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</header>
