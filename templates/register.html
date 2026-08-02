@@ -22,13 +22,6 @@
         <a href="{{ url_for('register') }}" class="active">Sign Up</a>
       </div>
 
-      <!-- Role selector: what kind of account to create -->
-      <div class="role-tabs" role="tablist" aria-label="Sign up as">
-        <button type="button" class="role-tab active" data-role="customer">User</button>
-        <button type="button" class="role-tab" data-role="employee">Employee</button>
-        <button type="button" class="role-tab" data-role="admin">Admin</button>
-      </div>
-
       {% with messages = get_flashed_messages() %}
         {% if messages %}
           <div class="flash-messages">
@@ -40,7 +33,6 @@
       {% endwith %}
 
       <form method="POST" action="{{ url_for('register') }}">
-        <input type="hidden" name="role" id="reg-role" value="customer">
         <div class="field">
           <label for="reg-name">Full name</label>
           <input type="text" id="reg-name" name="name" placeholder="Jamie Rivera" required>
@@ -53,7 +45,7 @@
           <label for="reg-password">Password</label>
           <input type="password" id="reg-password" name="password" placeholder="••••••••" minlength="6" required>
         </div>
-        <button type="submit" class="btn btn-primary btn-block" id="reg-submit">Create user account</button>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
       </form>
 
       <div class="divider-or">or</div>
@@ -87,23 +79,5 @@
   </footer>
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-  <script>
-    (function () {
-      var tabs = document.querySelectorAll('.role-tab');
-      var hidden = document.getElementById('reg-role');
-      var submitBtn = document.getElementById('reg-submit');
-      var labels = { customer: 'user', employee: 'employee', admin: 'admin' };
-
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          tabs.forEach(function (t) { t.classList.remove('active'); });
-          tab.classList.add('active');
-          var role = tab.dataset.role;
-          hidden.value = role;
-          submitBtn.textContent = 'Create ' + labels[role] + ' account';
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

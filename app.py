@@ -13,8 +13,6 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-to-something-random")
 
-import os
-
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
     "DATABASE_URL", "mysql+pymysql://root:root@localhost/aura_cafe"
 )
@@ -198,16 +196,12 @@ def register():
         name = request.form["name"]
         email = request.form["email"]
         password = request.form["password"]
-        role = request.form.get("role", "customer")
-
-        if role not in ("customer", "employee", "admin"):
-            role = "customer"
 
         if User.query.filter_by(email=email).first():
             flash("Email already registered.")
             return redirect(url_for("register"))
 
-        user = User(name=name, email=email, role=role)
+        user = User(name=name, email=email, role="customer")
         user.set_password(password)
         db.session.add(user)
         db.session.commit()
@@ -277,6 +271,38 @@ def admin_dashboard():
         employees=employees, bookings=bookings, bills=bills,
         filter_status=status_filter
     )
+
+
+@app.route("/admin/employee/add", methods=["POST"])
+@login_required
+@role_required("admin")
+def add_employee():
+    name = request.form["name"]
+    email = request.form["email"]
+    password = request.form["password"]
+
+    if User.query.filter_by(email=email).first():
+        flash("Email already registered.")
+        return redirect(url_for("admin_dashboard"))
+
+    employee = User(name=name, email=email, role="employee")
+    employee.set_password(password)
+    db.session.add(employee)
+    db.session.commit()
+    flash(f"Employee {name} added successfully!")
+    return redirect(url_for("admin_dashboard"))
+
+
+@app.route("/admin/employee/remove/<int:emp_id>", methods=["POST"])
+@login_required
+@role_required("admin")
+def remove_employee(emp_id):
+    employee = User.query.filter_by(id=emp_id, role="employee").first_or_404()
+    db.session.delete(employee)
+    db.session.commit()
+    flash(f"Employee {employee.name} removed.")
+    return redirect(url_for("admin_dashboard"))
+
 
 # ---------------- EMPLOYEE ----------------
 
@@ -566,6 +592,11 @@ def profile():
 
 with app.app_context():
     db.create_all()
+    if not User.query.filter_by(role="admin").first():
+        admin = User(name="Admin", email="admin@auracafe.com", role="admin")
+        admin.set_password("changeme123")
+        db.session.add(admin)
+        db.session.commit()
 
 if __name__ == "__main__":
     app.run(debug=True)

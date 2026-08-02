@@ -37,6 +37,15 @@
 
     .logout-link { display: inline-block; margin-top: 1em; color: #a0522d; text-decoration: none; font-weight: 600; }
     .logout-link:hover { text-decoration: underline; }
+
+    .add-emp-form { display: flex; gap: .8em; flex-wrap: wrap; margin-bottom: 1.5em; align-items: flex-end; }
+    .add-emp-form div { display: flex; flex-direction: column; }
+    .add-emp-form label { font-size: .8em; color: #6b5a48; margin-bottom: .3em; }
+    .add-emp-form input { padding: .5em .8em; border: 1px solid #eee0d0; border-radius: 8px; font-size: .9em; }
+    .add-emp-btn { background: #4a2f22; color: #fff; border: none; padding: .6em 1.4em; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .add-emp-btn:hover { opacity: .9; }
+    .remove-emp-btn { background: #fbdada; color: #a12727; border: none; padding: .35em .9em; border-radius: 8px; cursor: pointer; font-size: .85em; font-weight: 600; }
+    .remove-emp-btn:hover { opacity: .85; }
   </style>
 </head>
 <body>
@@ -74,12 +83,30 @@
 
     <div class="panel">
       <h2>Employees</h2>
+
+      <form method="POST" action="{{ url_for('add_employee') }}" class="add-emp-form">
+        <div>
+          <label>Name</label>
+          <input type="text" name="name" required>
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div>
+          <label>Password</label>
+          <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="add-emp-btn">+ Add Employee</button>
+      </form>
+
       <table class="modern-table">
         <tr>
           <th>ID</th>
           <th>Name</th>
           <th>Email</th>
           <th>Role</th>
+          <th>Action</th>
         </tr>
         {% for emp in employees %}
         <tr>
@@ -87,10 +114,15 @@
           <td>{{ emp.name }}</td>
           <td>{{ emp.email }}</td>
           <td><span class="role-pill">{{ emp.role }}</span></td>
+          <td>
+            <form method="POST" action="{{ url_for('remove_employee', emp_id=emp.id) }}" onsubmit="return confirm('Remove this employee?');">
+              <button type="submit" class="remove-emp-btn">Remove</button>
+            </form>
+          </td>
         </tr>
         {% else %}
         <tr>
-          <td colspan="4" style="text-align:center; color:#a08a72; padding:2em;">No employees yet.</td>
+          <td colspan="5" style="text-align:center; color:#a08a72; padding:2em;">No employees yet.</td>
         </tr>
         {% endfor %}
       </table>
