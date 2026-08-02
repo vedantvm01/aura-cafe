@@ -22,13 +22,6 @@
         <a href="{{ url_for('register') }}">Sign Up</a>
       </div>
 
-      <!-- Role selector: which kind of account is logging in -->
-      <div class="role-tabs" role="tablist" aria-label="Login as">
-        <button type="button" class="role-tab active" data-role="customer">User</button>
-        <button type="button" class="role-tab" data-role="employee">Employee</button>
-        <button type="button" class="role-tab" data-role="admin">Admin</button>
-      </div>
-
       {% with messages = get_flashed_messages() %}
         {% if messages %}
           <div class="flash-messages">
@@ -40,7 +33,6 @@
       {% endwith %}
 
       <form method="POST" action="{{ url_for('login') }}">
-        <input type="hidden" name="login_as" id="login_as" value="customer">
         <div class="field">
           <label for="login-email">Email</label>
           <input type="email" id="login-email" name="email" placeholder="you@example.com" required>
@@ -56,7 +48,7 @@
           </label>
           <a href="#">Forgot password?</a>
         </div>
-        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Log in as User</button>
+        <button type="submit" class="btn btn-primary btn-block">Log In</button>
       </form>
 
       <div class="divider-or">or</div>
@@ -90,23 +82,5 @@
   </footer>
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-  <script>
-    (function () {
-      var tabs = document.querySelectorAll('.role-tab');
-      var hidden = document.getElementById('login_as');
-      var submitBtn = document.getElementById('login-submit');
-      var labels = { customer: 'User', employee: 'Employee', admin: 'Admin' };
-
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          tabs.forEach(function (t) { t.classList.remove('active'); });
-          tab.classList.add('active');
-          var role = tab.dataset.role;
-          hidden.value = role;
-          submitBtn.textContent = 'Log in as ' + labels[role];
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

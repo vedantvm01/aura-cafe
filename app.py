@@ -216,14 +216,9 @@ def login():
     if request.method == "POST":
         email = request.form["email"]
         password = request.form["password"]
-        login_as = request.form.get("login_as", "customer")
 
         user = User.query.filter_by(email=email).first()
         if user and user.check_password(password):
-            if user.role != login_as:
-                flash(f"That account isn't registered as {login_as}. Check the login tab you selected.")
-                return render_template("login.html")
-
             user.last_login = db.func.now()
             db.session.commit()
 
