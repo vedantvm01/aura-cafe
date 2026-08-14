@@ -681,3 +681,17 @@ p{margin:0 0 1em;}
   border-color: #a9622f;
   color: #fff;
 }
+.hero-figure {
+  position: relative;
+}
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+.hero-figure .ring {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
