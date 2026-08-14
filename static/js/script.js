@@ -91,3 +91,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealEls.forEach(el => observer.observe(el));
 });
+// Dark mode toggle
+(function() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('aura-theme');
+  if (saved === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('theme-toggle');
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('aura-theme', 'light');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('aura-theme', 'dark');
+      }
+    });
+  });
+})();
