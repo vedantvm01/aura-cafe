@@ -36,11 +36,11 @@
 
   <section class="section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="eyebrow">What we're about</span>
         <h2>A cup made on purpose, not on autopilot</h2>
       </div>
-      <div class="grid-3">
+      <div class="grid-3 reveal">
         <div class="card">
           <div class="glyph">01</div>
           <h3>Roasted in small batches</h3>
@@ -62,11 +62,11 @@
 
   <section class="section section-alt">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="eyebrow">This week's pour</span>
         <h2>Featured on the counter</h2>
       </div>
-      <div class="brew-strip">
+      <div class="brew-strip reveal">
         <div class="brew-item">
           <h3>Ethiopia Guji</h3>
           <p>Jasmine, stone fruit, a long honeyed finish. Our lightest roast, best as a pour-over.</p>
@@ -93,15 +93,15 @@
   </section>
 
   <section class="section">
-    <div class="container quote-block">
+    <div class="container quote-block reveal">
       <span class="eyebrow" style="justify-content:center;">From the guestbook</span>
       <blockquote>"The only café where I've stopped checking my phone. The fig loaf and a window seat is a whole Sunday plan."</blockquote>
-      <cite>— vedant M., regular since 2026</cite>
+      — vedant M., regular since 2026
     </div>
   </section>
 
   <section class="section section-dark">
-    <div class="container" style="text-align:center;">
+    <div class="container reveal" style="text-align:center;">
       <h2>Come sit under the fig tree</h2>
       <p style="max-width:50ch;margin:0 auto 2em;color:rgba(250,245,234,.75);">Open daily from 7am. Courtyard seating for twenty, first pour at seven sharp.</p>
       <a href="{{ url_for('contact') }}" class="btn btn-primary">Get directions &amp; hours</a>
@@ -129,7 +129,6 @@
     </div>
     <div class="footer-bottom">© 2026 Aura Café. Brewed with care on Oak Street.</div>
   </footer>
-
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
